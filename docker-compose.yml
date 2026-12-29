@@ -1,12 +1,4 @@
 services:
-  mongo:
-    image: mongo:7
-    container_name: course-mongo
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongo_data:/data/db
-
   backend:
     build: ./backend
     container_name: course-backend
@@ -14,7 +6,7 @@ services:
       - "5000:5000"
     environment:
       - PORT=5000
-      - MONGO_URI=mongodb://mongo:27017/coursesdb
+      - MONGO_URI=mongodb+srv://hamdy-mini-twitter:lb2K24Uzy3o23maZ@lab9.at1za7t.mongodb.net/lab9?retryWrites=true&w=majority
     depends_on:
       - mongo
 
